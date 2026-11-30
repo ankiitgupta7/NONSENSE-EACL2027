@@ -1,0 +1,9 @@
+# Validated environment; install CUDA PyTorch separately (see README).
+numpy==2.2.6
+pandas==2.3.0
+tqdm==4.67.1
+transformers==5.14.1
+datasets==4.8.4
+safetensors==0.8.0
+sentencepiece==0.2.2
+rank-bm25==0.2.2

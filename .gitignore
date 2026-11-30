@@ -1,0 +1,19 @@
+# Local research archive
+/archive/
+/tests/
+
+# Downloads, runs, and environments
+/cache/
+/outputs/
+/.venv/
+/envs/
+/nonsnese/
+*.egg-info/
+build/
+dist/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+.ruff_cache/

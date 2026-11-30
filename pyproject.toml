@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nonsense-retrieval"
+version = "0.1.0"
+description = "NONSENSE: Non-Semantic Strings Expose Semanticity Gaps in Dense Retrieval"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{name = "Ankit Gupta"}]
+dependencies = [
+  "torch>=2.6,<3",
+  "transformers>=4.51,<6",
+  "datasets>=3,<5",
+  "numpy>=1.26,<3",
+  "pandas>=2,<3",
+  "tqdm>=4.66,<5",
+  "rank-bm25==0.2.2",
+  "safetensors>=0.5,<1",
+  "filelock>=3,<5",
+  "sentencepiece>=0.2,<0.3",
+]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2611.22353"
+
+[project.scripts]
+nonsense = "nonsense.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["nonsense*"]
