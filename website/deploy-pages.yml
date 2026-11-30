@@ -1,0 +1,49 @@
+# Install as .github/workflows/pages.yml in
+# nonsense-eacl2027/nonsense-eacl2027.github.io.
+name: Publish NONSENSE website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/pages.yml]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Read the public website source
+        uses: actions/checkout@v6
+        with:
+          repository: ankiitgupta7/NONSENSE-EACL2027
+          ref: main
+          path: source
+          sparse-checkout: website
+          persist-credentials: false
+      - name: Collect public site files
+        run: |
+          mkdir public
+          cp source/website/index.html source/website/styles.css source/website/script.js public/
+          cp source/website/.nojekyll source/website/LICENSE public/
+          cp -R source/website/assets public/assets
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
