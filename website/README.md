@@ -30,7 +30,7 @@ The source workflow `.github/workflows/deploy-website.yml` requests an organizat
 1. [Create a fine-grained personal access token](https://github.com/settings/personal-access-tokens/new), named `NONSENSE website deployment`.
 2. Set **Resource owner** to `nonsense-eacl2027`. Under **Repository access**, select only `nonsense-eacl2027.github.io`.
 3. Under **Repository permissions**, grant **Actions: Read and write**. Other optional permissions are unnecessary. Choose an expiration allowed by the organization and renew the secret when the token expires. If GitHub requires organization approval, approve the token before testing.
-4. In the **code repository**, [add an Actions repository secret](https://github.com/ankiitgupta7/NONSENSE-EACL2027/settings/secrets/actions/new) named **`WEBSITE_DEPLOY_TOKEN`**, with the token as its value. Keep the token in GitHub Secrets, never in a file or commit.
+4. In the **code repository**, [add an Actions repository secret](https://github.com/ankiitgupta7/NONSENSE-EACL2027/settings/secrets/actions/new) named **`NONSENSE_FOR_EACL_2027`**, with the token as its value. Keep the token in GitHub Secrets, never in a file or commit.
 5. Push `.github/workflows/deploy-website.yml` and these documentation changes to `main`. That push triggers the first automatic deployment. If already pushed before the secret was configured, rerun **Update public website** once in the code repository's Actions tab.
 
 After this setup, commit and push edits to `website/` as usual. No manual deployment is needed. Code-only changes do not trigger a website deployment.

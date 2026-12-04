@@ -2276,7 +2276,7 @@ h3 {
 .probe-demo { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .probe-story { padding: 32px; min-width: 0; }
 .probe-story h3 { font-family: var(--reading); font-size: 1.65rem; line-height: 1.2; margin: 14px 0 12px; }
-#probe-explanation { color: var(--muted); font-size: 1.1rem; line-height: 1.5; min-height: 100px; }
+#probe-explanation { color: var(--muted); font-size: 1.1rem; line-height: 1.5; min-height: 4.5em; }
 .probe-strings { margin: 22px 0 12px; }
 .probe-strings > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .probe-strings dt { font-family: var(--reading); font-size: 1rem; color: var(--muted); }
@@ -2313,3 +2313,5 @@ h3 {
   .probe-rules { gap: 14px; }
   #probe-explanation { min-height: 0; }
 }
+
+.hero-mascot figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }

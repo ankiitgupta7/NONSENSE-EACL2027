@@ -20,8 +20,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=c123d1010509">
+  <script src="script.js?v=541c6de21e92" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
       </div>
       <figure class="hero-mascot">
         <img src="assets/mascot.png" width="1536" height="1024" alt="A robotic bird-turtle admiring an illustrative ranking where nonsense appears above real documents for a question about vegetarian protein.">
-        <figcaption>NONSENSE ranked above real semantic evidence!!<span>A caricature of dense retrieval’s taste for nonsense.</span></figcaption>
+        <figcaption>NONSENSE ranked above real semantic evidence!!<span>A caricature of dense retrieval’s taste for nonsense. Inspired by <a href="https://en.wikipedia.org/wiki/Sukumar_Ray">Sukumar Ray</a>’s <strong title="বকচ্ছপ">Bokkochhop (Storkoise)</strong>, the improbable pairing of a stork and a tortoise in <a href="https://cse.iitk.ac.in/users/amit/books/chaudhuri-1987-select-nonsense-of.html"><em>Khichuri</em>, from <em>Abol Tabol</em></a>. NONSENSE finds an unexpected echo of his illustrated verse in modern retrieval.</span></figcaption>
       </figure></div>
       <div class="hero-meta">
         <p><a href="https://ankiitgupta7.github.io/">Ankit Gupta</a><span>Michigan State University</span></p>
@@ -91,19 +91,19 @@
         <figure class="probe-plot">
           <h3>The best score only climbs</h3>
           <p>Lower or equal score? Undo the edit.</p>
-          <svg viewBox="0 0 460 260" role="img" aria-labelledby="probe-chart-title probe-chart-desc">
+          <svg viewBox="0 0 460 260" width="460" height="260" style="max-width:100%;height:auto" role="img" aria-labelledby="probe-chart-title probe-chart-desc">
             <title id="probe-chart-title">How the search keeps improvements</title>
             <desc id="probe-chart-desc">An illustrative search: the retained score rises after a better edit, stays flat after a lower or equal score, then rises again. The search ends when its query budget is spent. This is a schematic, not measured results.</desc>
-            <path class="probe-grid" d="M45 60H425M45 110H425M45 160H425M45 210H425"/>
+            <path fill="none" stroke="#dce5e1" class="probe-grid" d="M45 60H425M45 110H425M45 160H425M45 210H425"/>
             <text x="45" y="27">Higher score</text>
-            <path class="probe-guide" d="M45 195H125V145H315V75H415V45"/>
-            <path class="probe-rise" id="probe-rise" d="M45 195H125V145H315V75H415V45"/>
-            <g id="probe-attempts"><circle cx="45" cy="195" r="5"/><circle cx="125" cy="145" r="5"/><circle class="probe-rejected" cx="220" cy="180" r="5"/><circle cx="270" cy="145" r="5"/><circle cx="315" cy="75" r="5"/></g>
-            <circle id="probe-current" cx="45" cy="195" r="7"/>
+            <path fill="none" stroke="#b7ceca" stroke-width="2" stroke-dasharray="4 6" class="probe-guide" d="M45 195H125V145H315V75H415V45"/>
+            <path fill="none" stroke="#28645f" stroke-width="3" class="probe-rise" id="probe-rise" d="M45 195H125V145H315V75H415V45"/>
+            <g id="probe-attempts" fill="#28645f" stroke="white" stroke-width="2"><circle cx="45" cy="195" r="5"/><circle cx="125" cy="145" r="5"/><circle fill="#a66343" class="probe-rejected" cx="220" cy="180" r="5"/><circle cx="270" cy="145" r="5"/><circle cx="315" cy="75" r="5"/></g>
+            <circle fill="#28645f" stroke="white" stroke-width="2" id="probe-current" cx="45" cy="195" r="7"/>
             <text x="45" y="240">Start</text><text x="425" y="240" text-anchor="end">Query budget spent</text>
           </svg>
           <figcaption>Each trial uses the search budget. Only a higher score changes the retained string.</figcaption>
-          <p class="probe-note">Illustration of the search rule. Strings are shortened; the curve is not experimental data.</p>
+          <p class="probe-note">Illustrative search · shortened strings · schematic scores</p>
         </figure>
       </div>
       <div class="probe-rules"><p><strong>No copying the question.</strong> Discard any candidate containing a query term of three or more characters.</p><p><strong>Then test the final string.</strong> When the query budget is spent, rank it against every real passage in the dataset.</p></div>

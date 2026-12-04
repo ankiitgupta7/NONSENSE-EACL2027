@@ -22,10 +22,10 @@ jobs:
     steps:
       - name: Trigger organization website deployment
         env:
-          WEBSITE_DEPLOY_TOKEN: ${{ secrets.WEBSITE_DEPLOY_TOKEN }}
+          WEBSITE_DEPLOY_TOKEN: ${{ secrets.NONSENSE_FOR_EACL_2027 }}
         run: |
           if [[ -z "$WEBSITE_DEPLOY_TOKEN" ]]; then
-            echo "::error::Add the WEBSITE_DEPLOY_TOKEN Actions secret to this repository. See website/README.md for the one-time setup."
+            echo "::error::Add the NONSENSE_FOR_EACL_2027 Actions secret to this repository. See website/README.md for the one-time setup."
             exit 1
           fi
           curl --fail-with-body --silent --show-error \
