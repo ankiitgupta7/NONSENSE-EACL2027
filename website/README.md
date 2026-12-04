@@ -21,14 +21,23 @@ https://github.com/ankiitgupta7/NONSENSE-EACL2027/tree/main/website
 
 The organization repository `nonsense-eacl2027/nonsense-eacl2027.github.io` hosts the site using GitHub Actions. It needs only the deployment workflow, not a second copy of the website.
 
-1. Push this `website/` folder and the root `setup.sh` to the research repository.
-2. Create the public organization repository and copy `deploy-pages.yml` from this folder to `.github/workflows/pages.yml` there.
-3. In that organization's repository, select **Settings → Pages → Source → GitHub Actions**.
-4. Under **Actions → Publish NONSENSE website**, select **Run workflow** on `main`.
+The organization repository uses `deploy-pages.yml` as `.github/workflows/pages.yml`, with **Settings → Pages → Source → GitHub Actions**. That workflow reads this repository's `main` branch and publishes only the HTML, CSS, JavaScript, assets, license, and `.nojekyll`.
 
-The workflow reads `website/` from the research repository's `main` branch and publishes only the HTML, CSS, JavaScript, assets, license, and `.nojekyll`. Local tests and deployment documentation are excluded.
+### One-time automatic deployment setup
 
-For later edits, commit and push the website changes here, then run the organization workflow again. A source push alone does not trigger a workflow in the other repository. No personal access token is needed to read the public source.
+The source workflow `.github/workflows/deploy-website.yml` requests an organization deployment whenever `website/` changes on `main`. GitHub's default workflow token cannot trigger a workflow in another repository, so configure a dedicated token once:
+
+1. [Create a fine-grained personal access token](https://github.com/settings/personal-access-tokens/new), named `NONSENSE website deployment`.
+2. Set **Resource owner** to `nonsense-eacl2027`. Under **Repository access**, select only `nonsense-eacl2027.github.io`.
+3. Under **Repository permissions**, grant **Actions: Read and write**. Other optional permissions are unnecessary. Choose an expiration allowed by the organization and renew the secret when the token expires. If GitHub requires organization approval, approve the token before testing.
+4. In the **code repository**, [add an Actions repository secret](https://github.com/ankiitgupta7/NONSENSE-EACL2027/settings/secrets/actions/new) named **`WEBSITE_DEPLOY_TOKEN`**, with the token as its value. Keep the token in GitHub Secrets, never in a file or commit.
+5. Push `.github/workflows/deploy-website.yml` and these documentation changes to `main`. That push triggers the first automatic deployment. If already pushed before the secret was configured, rerun **Update public website** once in the code repository's Actions tab.
+
+After this setup, commit and push edits to `website/` as usual. No manual deployment is needed. Code-only changes do not trigger a website deployment.
+
+The source workflow confirms that deployment was requested; the organization's **Publish NONSENSE website** workflow reports whether publication succeeded. The existing **Run workflow** button remains available for recovery. Local preview does not publish anything.
+
+GitHub documents the required Actions write permission in its [workflow dispatch API](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event).
 
 Research code: https://github.com/ankiitgupta7/NONSENSE-EACL2027
 

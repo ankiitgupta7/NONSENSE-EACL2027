@@ -1,0 +1,41 @@
+name: Update public website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - '.github/workflows/deploy-website.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: request-website-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'ankiitgupta7/NONSENSE-EACL2027'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger organization website deployment
+        env:
+          WEBSITE_DEPLOY_TOKEN: ${{ secrets.WEBSITE_DEPLOY_TOKEN }}
+        run: |
+          if [[ -z "$WEBSITE_DEPLOY_TOKEN" ]]; then
+            echo "::error::Add the WEBSITE_DEPLOY_TOKEN Actions secret to this repository. See website/README.md for the one-time setup."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            --connect-timeout 15 --max-time 60 \
+            --request POST \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $WEBSITE_DEPLOY_TOKEN" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --header "Content-Type: application/json" \
+            --data '{"ref":"main"}' \
+            https://api.github.com/repos/nonsense-eacl2027/nonsense-eacl2027.github.io/actions/workflows/pages.yml/dispatches
+          echo "Deployment requested. Follow its progress:" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/nonsense-eacl2027/nonsense-eacl2027.github.io/actions/workflows/pages.yml" >> "$GITHUB_STEP_SUMMARY"
