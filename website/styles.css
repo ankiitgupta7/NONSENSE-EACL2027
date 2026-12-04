@@ -2268,3 +2268,48 @@ h3 {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* A readable, step-by-step view of the score-only search. */
+.candidate-label { flex-wrap: wrap; gap: 10px; }
+.candidate-label .label { letter-spacing: .045em; }
+.findings p { max-width: 310px; font-size: 1.05rem; line-height: 1.5; }
+.probe-demo { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.probe-story { padding: 32px; min-width: 0; }
+.probe-story h3 { font-family: var(--reading); font-size: 1.65rem; line-height: 1.2; margin: 14px 0 12px; }
+#probe-explanation { color: var(--muted); font-size: 1.1rem; line-height: 1.5; min-height: 100px; }
+.probe-strings { margin: 22px 0 12px; }
+.probe-strings > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.probe-strings dt { font-family: var(--reading); font-size: 1rem; color: var(--muted); }
+.probe-strings dd { margin: 0; white-space: pre; font: 1rem var(--mono); }
+.probe-strings mark { background: #d5e8e1; color: #174c47; border-radius: 2px; }
+.probe-kept dd, .probe-verdict { color: var(--accent); }
+.probe-verdict { min-height: 2.8em; font-size: 1rem; }
+.probe-controls { display: flex; align-items: center; gap: 20px; margin-top: 12px; }
+.probe-controls[hidden] { display: none; }
+.probe-controls button { border: 1px solid var(--line); background: white; color: var(--accent); padding: 10px 16px; border-radius: 4px; font: inherit; cursor: pointer; }
+.probe-controls button:last-child { margin-left: auto; background: var(--accent); color: white; }
+.probe-controls button:disabled { opacity: .45; cursor: default; }
+.probe-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.probe-controls span { color: var(--muted); white-space: nowrap; }
+.probe-plot { margin: 0; padding: 32px; background: var(--pale); display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.probe-plot h3 { font-family: var(--reading); font-size: 1.65rem; }
+.probe-plot p, .probe-plot figcaption { font-size: 1.05rem; line-height: 1.5; color: var(--muted); }
+.probe-plot svg { width: 100%; height: auto; margin: 20px 0; overflow: visible; }
+.probe-plot svg text { font: 16px var(--reading); fill: var(--muted); }
+.probe-grid { fill: none; stroke: var(--line); }
+.probe-guide { fill: none; stroke: #b7ceca; stroke-width: 2; stroke-dasharray: 4 6; }
+.probe-rise { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+#probe-attempts circle, #probe-current { fill: var(--accent); stroke: white; stroke-width: 2; }
+#probe-attempts .probe-rejected, #probe-current.probe-rejected { fill: #a66343; }
+.probe-plot .probe-note { font-size: .9rem; margin-top: 18px; }
+.probe-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 24px; }
+.probe-rules p { font-size: 1.05rem; line-height: 1.6; color: var(--muted); }
+.probe-rules strong { color: var(--ink); }
+@media (max-width: 700px) {
+  .probe-demo, .probe-rules { grid-template-columns: 1fr; }
+  .probe-story, .probe-plot { padding: 22px; }
+  .probe-controls { gap: 12px; }
+  .probe-controls button { padding: 10px 12px; }
+  .probe-rules { gap: 14px; }
+  #probe-explanation { min-height: 0; }
+}
