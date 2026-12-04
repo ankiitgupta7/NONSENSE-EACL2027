@@ -2173,10 +2173,10 @@ h3 {
   }
 }
 
-/* Original caricature: activated once its PNG is supplied. */
+/* Give the illustrated ranking enough space to read. */
 .hero-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 32px;
   align-items: center
 }
@@ -2221,7 +2221,7 @@ h3 {
 
 @media(max-width:1000px) {
   .hero-intro {
-    grid-template-columns: minmax(0, 1fr) 270px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
     gap: 22px
   }
 
@@ -2241,7 +2241,7 @@ h3 {
   }
 
   .hero-mascot {
-    width: min(270px, 85%);
+    width: 100%;
     justify-self: center
   }
 
