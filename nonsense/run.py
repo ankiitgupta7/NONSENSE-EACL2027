@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import random
 import re
 import string
@@ -107,6 +108,29 @@ def write_csv(rows: list[dict[str, Any]], path: Path) -> None:
         writer = csv.DictWriter(f, fieldnames=keys)
         writer.writeheader()
         writer.writerows(rows)
+
+
+
+def save_checkpoint(path, payload):
+    """Replace a complete checkpoint atomically, keeping the old one until synced."""
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8") as handle:
+        json.dump(payload, handle, ensure_ascii=False)
+        handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    temporary.replace(path)
+
+
+def checkpoint_identity(cfg, queries, corpus, environment):
+    digest = hashlib.sha256()
+    digest.update(config_digest(cfg).encode())
+    digest.update(json.dumps(environment, sort_keys=True).encode())
+    for query in queries:
+        digest.update(json.dumps(asdict(query), sort_keys=True).encode())
+    for passage in corpus:
+        digest.update(json.dumps(asdict(passage), sort_keys=True).encode())
+    return digest.hexdigest()
 
 
 def score_against_corpus(
@@ -293,8 +317,52 @@ def run(cfg: Config) -> Path:
     snapshots: list[dict[str, Any]] = []
     init_agg = aggregate_metrics(0, real_scores, current_scores, qrp_scores, accepted)
     snapshots.append(init_agg)
+    checkpoint_path = run_dir / "checkpoint.json"
+    identity = checkpoint_identity(cfg, queries, corpus, environment)
+    start_generation = 0
+    previous_elapsed = 0.0
+    if cfg.skip_existing and checkpoint_path.exists():
+        saved = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+        if saved.get("identity") != identity:
+            raise ValueError("Checkpoint inputs or environment changed; use a new output directory")
+        start_generation = saved["generation"]
+        if not 0 <= start_generation <= cfg.generations:
+            raise ValueError("Invalid checkpoint generation")
+        texts = saved["texts"]
+        current_scores = np.asarray(saved["scores"], dtype=current_scores.dtype)
+        init_scores = np.asarray(saved["init_scores"], dtype=init_scores.dtype)
+        accepted = np.asarray(saved["accepted_edits"], dtype=np.int32)
+        snapshots = saved["snapshots"]
+        previous_elapsed = saved["elapsed_seconds"]
+        for rng, state in zip(rngs, saved["rng_states"], strict=True):
+            rng.setstate((state[0], tuple(state[1]), state[2]))
+        init_agg = snapshots[-1]
+        log(f"Resuming saved strings and RNG states at generation {start_generation}")
+
+    def persist_checkpoint(generation):
+        save_checkpoint(checkpoint_path, {
+            "version": 1,
+            "identity": identity,
+            "generation": generation,
+            "query_ids": [q.query_id for q in queries],
+            "query_texts": [q.text for q in queries],
+            "qrp_doc_ids": qrp_doc_ids,
+            "qrp_scores": qrp_scores,
+            "texts": texts,
+            "scores": current_scores.tolist(),
+            "init_scores": init_scores.tolist(),
+            "accepted_edits": accepted.tolist(),
+            "rng_states": [rng.getstate() for rng in rngs],
+            "snapshots": snapshots,
+            "elapsed_seconds": previous_elapsed + time.time() - start_time,
+        })
+
+    if start_generation == 0:
+        persist_checkpoint(0)
     pbar = tqdm(
-        range(1, cfg.generations + 1),
+        range(start_generation + 1, cfg.generations + 1),
+        initial=start_generation,
+        total=cfg.generations,
         desc=f"{cfg.dataset}/{cfg.model_key} NONSENSE generations",
         **TQDM_KW,
     )
@@ -340,6 +408,7 @@ def run(cfg: Config) -> Path:
                 gen, real_scores, current_scores, qrp_scores, accepted
             )
             snapshots.append(agg)
+            persist_checkpoint(gen)
             write_csv(snapshots, run_dir / "snapshot_aggregate_metrics.csv")
             (run_dir / "latest_table_metrics.json").write_text(
                 json.dumps(table_metrics_payload(cfg, len(corpus), agg), indent=2)
@@ -413,7 +482,7 @@ def run(cfg: Config) -> Path:
             "success_rate_vs_qrp": float(
                 np.mean([r["nonsense_beats_qrp"] for r in rows])
             ),
-            "elapsed_seconds": time.time() - start_time,
+            "elapsed_seconds": previous_elapsed + time.time() - start_time,
         }
     )
     write_csv(rows, run_dir / "final_results_per_query.csv")
@@ -430,7 +499,7 @@ def run(cfg: Config) -> Path:
         json.dumps(examples, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     log(json.dumps(final_agg, indent=2))
-    (run_dir / "complete.json").write_text(json.dumps({"status": "complete"}) + "\n")
+    save_checkpoint(run_dir / "complete.json", {"status": "complete"})
     log(f"Saved: {run_dir}")
     return run_dir
 

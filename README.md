@@ -70,7 +70,7 @@ python -m nonsense.summarize outputs/runs --snapshots > outputs/budgets.csv
 python -m nonsense.summarize outputs --analyses > outputs/analyses.csv
 ```
 
-Snapshot scores support budget comparisons and score curves. Run summaries include median margins, quartiles, and the first logged mean-score overtake step. Completed runs are skipped automatically.
+Snapshot scores support budget comparisons and score curves. Run summaries include median margins, quartiles, and the first logged mean-score overtake step. Completed runs are skipped automatically. Incomplete runs resume from `checkpoint.json`, saved atomically every logging interval with the current strings, scores, and random states. Rerun the same command to continue; `--no-skip-existing` restarts from scratch.
 
 <details>
 <summary>Model and evaluation settings</summary>
