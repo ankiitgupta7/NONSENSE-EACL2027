@@ -2202,12 +2202,19 @@ h3 {
   object-fit: contain
 }
 
+.mascot-image-link {
+  display: block;
+  cursor: zoom-in
+}
+
 .hero-mascot figcaption {
+  text-align: center;
+  text-wrap: balance;
   font-family: var(--reading);
   font-size: 1.4rem;
   font-style: italic;
   color: var(--accent);
-  margin-top: 8px
+  margin-top: 12px
 }
 
 .hero-mascot figcaption span {
@@ -2215,7 +2222,7 @@ h3 {
   font-size: .9rem;
   color: var(--muted);
   font-style: normal;
-  line-height: 1.4;
+  line-height: 1.5;
   margin-top: 5px
 }
 
@@ -2234,7 +2241,7 @@ h3 {
   }
 }
 
-@media(max-width:700px) {
+@media(max-width:900px) {
   .hero-intro {
     grid-template-columns: 1fr;
     gap: 24px
@@ -2242,6 +2249,7 @@ h3 {
 
   .hero-mascot {
     width: 100%;
+    max-width: 44rem;
     justify-self: center
   }
 

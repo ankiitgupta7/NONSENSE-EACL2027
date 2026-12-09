@@ -47,7 +47,7 @@ Research code: https://github.com/ankiitgupta7/NONSENSE-EACL2027
 - `styles.css`: responsive layout and reduced-motion styles.
 - `script.js`: example selection, result metrics, budget chart, and copy controls.
 - `assets/results.csv`: the selected six-dataset view, transcribed from the paper; the mean score gap is calculated from rounded reported scores.
-- `assets/mascot.png`: transparent rendering of the supplied caricature, placed on the right of the opening text.
+- `assets/mascot.png`: supplied caricature showing the measured Qwen3-Embedding-0.6B ranking for “Is Milk Good for Our Bones?”, placed on the right of the opening text.
 - `assets/fonts/`: self-hosted EB Garamond and Spectral, with their SIL Open Font License notices. Prose uses Garamond; titles and accents use Spectral; strings and code use monospace.
 
 The examples are excerpts from the paper, not a live optimization demo. Results are reported measurements; chart lines connect recorded budget checkpoints.
